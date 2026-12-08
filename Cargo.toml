@@ -1,0 +1,36 @@
+[package]
+name = "oxidia-engine"
+version = "10.0.0"
+edition = "2021"
+authors = ["Geraliza Castlevania <catalog@example.com>"]
+description = "Engine 2D/3D modular em Rust puro (std-only): ECS hibrido, JobPool work-stealing, RHI/RenderGraph/PBR/VisBuffer, Assets/glTF/PAK/Voxels, Fisica 2D/3D/GJK-EPA 6-DOF, Esqueleto/IK/Particulas, Audio DSP/FFT/Reverb/Synth, IA/NavMesh/Recast/JPS/GOAP, UI Flexbox, Script AST/VM, Netcode Rollback/Autoritativo, Editor/App/Platform e SAH-BVH/PathTrace/ATrous/QEM"
+license = "MIT"
+readme = "README.md"
+
+[features]
+default = ["full"]
+core = []
+2d = ["core"]
+3d = ["core"]
+ui = ["core"]
+physics = ["3d"]
+audio = ["core"]
+ai = ["3d"]
+net = ["core"]
+script = ["core"]
+editor = ["2d", "3d"]
+nextgen = ["3d"]
+full = ["2d", "3d", "ui", "physics", "audio", "ai", "net", "script", "editor", "nextgen"]
+
+[lib]
+name = "oxidia_engine"
+path = "src/lib.rs"
+
+[[bin]]
+name = "oxidia-demo"
+path = "src/bin/demo.rs"
+required-features = ["full"]
+
+[profile.release]
+lto = true
+codegen-units = 1
