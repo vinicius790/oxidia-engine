@@ -1,0 +1,5 @@
+/target/
+/output/*.png
+!/output/.gitkeep
+*.zip
+.DS_Store

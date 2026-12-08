@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  verify:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+      - name: Check core feature subset
+        run: cargo check --no-default-features --features core --locked
+      - name: Check all targets and features
+        run: cargo check --all-targets --all-features --locked
+      - name: Run Clippy lints
+        run: cargo clippy --all-targets --all-features -- -D warnings
+      - name: Run full test suite (all features)
+        run: cargo test --all-features --locked
+      - name: Run demo binary
+        run: cargo run --release --bin oxidia-demo -- 120 output/demo_frame.png
